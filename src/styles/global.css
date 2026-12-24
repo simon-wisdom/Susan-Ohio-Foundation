@@ -1,219 +1,401 @@
+/* --- Global Resets & Typography --- */
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
-  color: #333;
+  font-family: 'Inter', Arial, sans-serif;
+  line-height: 1.7;
+  color: #334155;
+  
+  /* The new professional background */
+  background-color: #f8fafc; /* Very light, crisp slate */
+  background-image: 
+    /* A soft, subtle blue/purple glow bleeding down from the top */
+    radial-gradient(ellipse at 50% -20%, rgba(56, 189, 248, 0.15) 0%, rgba(241, 245, 249, 0) 60%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 0;
+  letter-spacing: -0.5px;
+}
+
+a {
+  color: #0284c7;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: #0369a1;
 }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 section {
-  padding: 40px 20px;
+  padding: 100px 0;
 }
 
-/* ---------- Navbar ---------- */
+/* --- Sticky Navbar --- */
+/* --- Sticky Navbar --- */
 .navbar {
-  background-color: #333;
-  color: #fff;
-  padding: 10px 20px;
+  /* Same gradient mesh as the hero */
+  background-color: #0f172a;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+  background-size: 100vw 100vh; /* Keeps the gradient looking like the hero */
+  
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   position: sticky;
   top: 0;
+  width: 100%;
   z-index: 1000;
+  /* Removing the border-bottom makes it blend perfectly with the hero */
+  border-bottom: none; 
 }
 
 .navbar .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  height: 80px;
+  padding: 0 24px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-size: 1.25rem;
+  font-weight: 800;
   color: #fff;
   text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 20px;
+  gap: 32px;
   margin: 0;
   padding: 0;
 }
 
 .nav-links a {
-  color: #fff;
-  text-decoration: none;
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.95rem;
 }
 
 .nav-links a:hover {
-  text-decoration: underline;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
-/* ---------- Hero ---------- */
+/* --- Hero Section --- */
 .hero {
-  background: #e6f0f5 url('/hero.jpg') no-repeat center center / cover;
-  color: #333;
-  padding: 100px 20px;
+  position: relative;
+  /* Removed top padding so the gradient connects seamlessly */
+  padding: 80px 20px 120px 20px; 
   text-align: center;
+  background-color: #0f172a;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+  background-size: 100vw 100vh;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
 }
 
 .hero-content h1 {
-  font-size: 3rem;
-  color: #005f8a;
-  margin-bottom: 10px;
+  font-size: 4rem;
+  color: #fff;
+  margin-bottom: 24px;
+  line-height: 1.1;
+  background: linear-gradient(to right, #ffffff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* ---------- About ---------- */
+.hero-content p {
+  font-size: 1.25rem;
+  color: #cbd5e1;
+  max-width: 700px;
+  margin: 0 auto;
+  font-weight: 500;
+}
+
+/* --- About & Sections --- */
 .about h2,
 .gallery h2,
 .programs h2,
 .contact h2 {
-  color: #005f8a;
+  font-size: 2.25rem;
+  margin-bottom: 32px;
+  position: relative;
+  padding-bottom: 12px;
 }
 
-/* ---------- Gallery ---------- */
+.about h2::after,
+.gallery h2::after,
+.programs h2::after,
+.contact h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  border-radius: 2px;
+}
+
+.about p {
+  font-size: 1.125rem;
+  color: #475569;
+  max-width: 900px;
+  margin-bottom: 20px;
+}
+
+/* --- Gallery --- */
 .carousel {
   display: flex;
-  gap: 10px;
+  gap: 24px;
   overflow-x: auto;
+  padding-bottom: 24px;
 }
 
 .carousel img {
-  width: 300px;
-  height: 200px;
+  width: 350px;
+  height: 240px;
   object-fit: cover;
-  border-radius: 8px;
-  flex-shrink: 0;
+  border-radius: 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* ---------- Program cards ---------- */
+.carousel img:hover {
+  transform: scale(1.05);
+}
+
+/* --- Program Cards --- */
 .program-cards {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 32px;
   justify-content: center;
-  padding: 20px;
-  background-color: #f9f9f9;
+  padding: 0 24px 100px 24px;
 }
 
 .card {
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 24px;
   overflow: hidden;
-  max-width: 300px;
-  text-align: center;
-  transition: transform 0.3s ease;
+  width: 100%;
+  max-width: 360px;
+  text-align: left;
+  transition: all 0.4s ease;
   display: flex;
   flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
 .card:hover {
   transform: translateY(-10px);
+  box-shadow: 0 25px 30px -10px rgba(2, 132, 199, 0.15);
+  border-color: rgba(2, 132, 199, 0.3);
 }
 
 .card img {
   width: 100%;
-  height: 150px;
+  height: 200px;
   object-fit: cover;
+  background: linear-gradient(135deg, #e0e7ff, #bae6fd);
 }
 
 .card-content {
-  padding: 15px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .card-content h3 {
-  font-size: 1.5rem;
-  margin: 10px 0;
-  color: #333;
+  font-size: 1.35rem;
+  margin-bottom: 12px;
 }
 
 .card-content p {
   font-size: 1rem;
-  line-height: 1.6;
-  color: #666;
+  color: #64748b;
   flex: 1;
+  margin-bottom: 24px;
 }
 
 .learn-more {
   display: inline-block;
-  background-color: #333;
+  background: linear-gradient(to right, #0284c7, #0ea5e9);
   color: #fff;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600;
   font-size: 1rem;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: background-color 0.3s ease;
-  text-decoration: none;
-  align-self: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
 }
 
 .learn-more:hover {
-  background-color: #005f8a;
-}
-
-/* ---------- Contact ---------- */
-.contact a {
-  color: #005f8a;
-}
-
-/* ---------- Footer ---------- */
-footer {
-  background-color: #005f8a;
+  background: linear-gradient(to right, #0369a1, #0284c7);
   color: #fff;
-  padding: 20px 0; /* Make sure there is padding */
-  width: 100%;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.4);
+  transform: translateY(-2px);
 }
 
+/* --- Contact & Footer --- */
+.contact {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+footer {
+  background-color: #0f172a;
+  color: #94a3b8;
+  padding: 80px 0 30px 0;
+}
 
 .footer-container {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   flex-wrap: wrap;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0 24px;
+  gap: 40px;
 }
 
 .footer-section {
   flex: 1;
-  margin: 10px;
   min-width: 250px;
 }
 
 .footer-section h3 {
-  font-size: 1.2em;
-  margin-bottom: 10px;
+  color: #fff;
+  font-size: 1.2rem;
+  margin-bottom: 24px;
+}
+
+.footer-section p {
+  font-size: 0.95rem;
+  line-height: 1.8;
 }
 
 .footer-section a {
-  color: #ff6347;
-  text-decoration: none;
-}
-
-.footer-section a:hover {
-  text-decoration: underline;
+  color: #38bdf8;
 }
 
 .footer-bottom {
   text-align: center;
-  border-top: 1px solid #444;
-  margin-top: 20px;
-  padding-top: 10px;
-  font-size: 0.9em;
+  border-top: 1px solid #1e293b;
+  margin-top: 60px;
+  padding-top: 24px;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Media Queries)
+   ========================================= */
+
+/* Tablets and smaller */
+@media (max-width: 992px) {
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+  
+  .nav-links {
+    gap: 20px;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 768px) {
+  .hero {
+    padding: 80px 20px 80px 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  /* Mobile Navbar Layout */
+  .navbar .container {
+    flex-direction: column; /* Stacks logo on top of links */
+    height: auto;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 20px;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    padding: 4px 8px;
+  }
+  
+  section {
+    padding: 60px 0;
+  }
+  
+  .about h2,
+  .gallery h2,
+  .programs h2,
+  .contact h2 {
+    font-size: 1.75rem;
+  }
 }

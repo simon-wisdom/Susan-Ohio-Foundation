@@ -1,31 +1,31 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 
 const programs = [
   {
-    slug: 'health-care',
-    title: 'Health Care Programmes',
-    img: 'https://placehold.co/300x150?text=Healthcare',
-    desc: 'Comprehensive health care initiatives to improve access to essential medical services in rural communities.',
+    slug: "health-care",
+    title: "Health Care Programmes",
+    img: "https://placehold.co/600x400/e0f2fe/0284c7?text=Healthcare+Graphic", // Light blue gradient vibe
+    desc: "Comprehensive health care initiatives...",
   },
   {
-    slug: 'microcredit',
-    title: 'Microcredit Facility',
-    img: 'https://placehold.co/300x150?text=Microcredit',
-    desc: 'Providing financial support to empower rural women through small-scale enterprises.',
+    slug: "microcredit",
+    title: "Microcredit Facility",
+    img: "https://placehold.co/600x400/f0fdf4/16a34a?text=Microcredit+Graphic", // Light green gradient vibe
+    desc: "Providing financial support...",
   },
   {
-    slug: 'agriculture',
-    title: 'Agriculture',
-    img: 'https://placehold.co/300x150?text=Agriculture',
-    desc: 'Promoting sustainable farming practices and providing grants for agricultural development.',
+    slug: "agriculture",
+    title: "Agriculture",
+    img: "https://placehold.co/600x400/fefce8/ca8a04?text=Agriculture+Graphic", // Light yellow gradient vibe
+    desc: "Promoting sustainable farming...",
   },
-]
+];
 
 const galleryImages = [
-  'https://placehold.co/300x200?text=Program+1',
-  'https://placehold.co/300x200?text=Program+2',
-  'https://placehold.co/300x200?text=Program+3',
-]
+  "https://placehold.co/300x200?text=Program+1",
+  "https://placehold.co/300x200?text=Program+2",
+  "https://placehold.co/300x200?text=Program+3",
+];
 
 export default function Home() {
   return (
@@ -33,7 +33,9 @@ export default function Home() {
       <header className="hero">
         <div className="hero-content">
           <h1>Susan Ohio Foundation (SOF)</h1>
-          <p>Empowering rural women and children through sustainable development.</p>
+          <p>
+            Empowering rural women and children through sustainable development.
+          </p>
         </div>
       </header>
 
@@ -41,14 +43,14 @@ export default function Home() {
         <h2>About Us</h2>
         <p>
           Susan Ohio Foundation (SOF) is a trust fund foundation founded in 1993
-          to empower rural women through developmental projects. The organization
-          focuses on health care, microcredit facilities, and sustainable farming
-          initiatives.
+          to empower rural women through developmental projects. The
+          organization focuses on health care, microcredit facilities, and
+          sustainable farming initiatives.
         </p>
         <p>
-          The organization started operation in 1994 and was founded by the children
-          of Mrs Susan Alu Ogar with a goal to empower rural women through
-          developmental projects in view of reducing poverty.
+          The organization started operation in 1994 and was founded by the
+          children of Mrs Susan Alu Ogar with a goal to empower rural women
+          through developmental projects in view of reducing poverty.
         </p>
       </section>
 
@@ -64,8 +66,9 @@ export default function Home() {
       <section className="programs container">
         <h2>Our Programs</h2>
         <p>
-          SOF implements a variety of donor-funded programs such as scholarships,
-          infrastructure improvements, and community health initiatives.
+          SOF implements a variety of donor-funded programs such as
+          scholarships, infrastructure improvements, and community health
+          initiatives.
         </p>
       </section>
 
@@ -92,5 +95,5 @@ export default function Home() {
         <p>Operational Office: Plot 6 Atekong Close, Calabar</p>
       </section>
     </>
-  )
+  );
 }
